@@ -1,4 +1,5 @@
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 public class GestorInventarioTest {
@@ -15,4 +16,10 @@ public class GestorInventarioTest {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> gestor.calcularPrecioFinal(100, -10, false));
     }
 
+    @Test
+    void stockIgualCantidadSolicitada() {
+        boolean resultado = gestor.hayStockSuficiente(20, 20);
+        assertTrue(resultado);
+
+    }
 }
