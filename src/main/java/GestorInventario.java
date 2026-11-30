@@ -4,6 +4,9 @@ public class GestorInventario {
         if (precioBase < 0) {
             throw new IllegalArgumentException("El precio no puede ser negativo");
         }
+        if (porcentajeDescuento < 0) {
+            throw new IllegalArgumentException("El descuento no puede ser negativo");
+        }
         double descuento = precioBase * (porcentajeDescuento / 100);
         double total = precioBase - descuento;
 
