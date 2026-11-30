@@ -1,3 +1,4 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,10 @@ public class GestorInventarioTest {
     void stockIgualCantidadSolicitada() {
         boolean resultado = gestor.hayStockSuficiente(20, 20);
         assertTrue(resultado);
+    }
 
+    @Test
+    void numeroLoteNegativo() {
+        assertEquals("ELECTRONICA-1", gestor.generarCodigoLote("electronica", -1));
     }
 }
