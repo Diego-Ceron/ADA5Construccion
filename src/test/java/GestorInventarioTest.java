@@ -9,4 +9,10 @@ public class GestorInventarioTest {
     void precioBaseNegativo() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> gestor.calcularPrecioFinal(-100, 10, true));
     }
+
+    @Test
+    void descuentoNegativo() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> gestor.calcularPrecioFinal(100, -10, false));
+    }
+
 }
