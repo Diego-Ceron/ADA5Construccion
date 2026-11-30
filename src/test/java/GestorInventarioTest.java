@@ -27,4 +27,10 @@ public class GestorInventarioTest {
     void numeroLoteNegativo() {
         assertEquals("ELECTRONICA-1", gestor.generarCodigoLote("electronica", -1));
     }
+
+    @Test
+    void numeroLoteMinimoNegativo() {
+        assertEquals("ELECTRONICA-2147483648",
+                gestor.generarCodigoLote("electronica", Integer.MIN_VALUE));
+    }
 }
